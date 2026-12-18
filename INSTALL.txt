@@ -1,0 +1,16 @@
+BOBSStatBar 0.1.0 — Windows x64 / OBS Studio 32.2.2
+
+This file describes installing the compiled package (not the source checkout).
+
+1. Fully quit OBS Studio.
+2. Extract this ZIP.
+3. Copy obs-plugins/64bit/bobs-stat-bar.dll into:
+   C:\Program Files\obs-studio\obs-plugins\64bit\
+   Approve the Windows administrator prompt if needed.
+   For a custom OBS install, use its equivalent obs-plugins/64bit directory.
+4. Start OBS and look for the four new status indicators.
+5. Tools > BOBSStatBar Settings toggles each indicator.
+   Tools > BOBSStatBar: Reset Counters resets only plugin counters.
+
+Uninstall: quit OBS and delete only bobs-stat-bar.dll from that directory.
+No changes are made to OBS's original binaries, profiles, scenes or outputs.

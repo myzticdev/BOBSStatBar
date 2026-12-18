@@ -1,0 +1,26 @@
+name: Build Windows OBS 32.2.2 plugin
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "src/**"
+      - "Build-Windows.ps1"
+      - "Install-Windows.ps1"
+      - "INSTALL.txt"
+      - ".github/workflows/build.yml"
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build x64 DLL and package
+        shell: pwsh
+        run: ./Build-Windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BOBSStatBar-Windows-x64
+          path: dist/BOBSStatBar-Windows-x64.zip
+          if-no-files-found: error
